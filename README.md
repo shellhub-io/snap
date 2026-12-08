@@ -58,6 +58,9 @@ This will display the current configuration settings for the ShellHub agent:
 | `server-address`     | `https://cloud.shellhub.io` |
 | `tenant-id`          |                             |
 | `preferred-hostname` |                             |
+| `https-proxy`        |                             |
+| `http-proxy`         |                             |
+| `no-proxy`           |                             |
 
 ### Setting Configuration
 
@@ -73,6 +76,14 @@ Replace `<key>` and `<value>` with the configuration settings you wish to change
 * `private-key`: The path to the private key used by the ShellHub agent.
 * `server-address`: The address of the ShellHub server the agent will connect to.
 * `tenant-id`: The tenant ID (if applicable) associated with the ShellHub namespace.
+* `https-proxy`: The proxy for an `https://` server address, as `http://` or `socks5://`, with
+  `user:password@` when the proxy asks for credentials. The agent reads it as `HTTPS_PROXY`.
+* `http-proxy`: The proxy for an `http://` server address. The agent reads it as `HTTP_PROXY`.
+* `no-proxy`: Comma-separated hosts, domains and CIDRs that the agent reaches directly. The agent
+  reads it as `NO_PROXY`.
+
+snapd downloads the snap and does not use these keys. To download through a proxy, set
+`sudo snap set system proxy.https=<proxy URL>`.
 
 ## Building
 

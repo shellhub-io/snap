@@ -13,4 +13,12 @@ if [ -n "$KEEPALIVE_INTERVAL_VALUE" ]; then
     export KEEPALIVE_INTERVAL=$KEEPALIVE_INTERVAL_VALUE
 fi
 
+for PROXY_KEY in https-proxy http-proxy no-proxy; do
+    PROXY_VALUE=$(snapctl get "$PROXY_KEY")
+    if [ -n "$PROXY_VALUE" ]; then
+        PROXY_VARIABLE=$(echo "$PROXY_KEY" | tr 'a-z-' 'A-Z_')
+        export "$PROXY_VARIABLE=$PROXY_VALUE"
+    fi
+done
+
 exec $SNAP/bin/shellhub "$@"
