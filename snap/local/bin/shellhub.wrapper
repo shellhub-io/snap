@@ -1,6 +1,7 @@
 #!/bin/sh -e
 
 export SERVER_ADDRESS=$(snapctl get server-address)
+export SHELLHUB_ALLOW_INSECURE_SERVER=$(snapctl get allow-insecure-server)
 export TENANT_ID=$(snapctl get tenant-id)
 export PROVISIONING_KEY=$(snapctl get provisioning-key)
 export PRIVATE_KEY=$(snapctl get private-key)

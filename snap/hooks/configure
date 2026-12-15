@@ -7,7 +7,7 @@ fi
 
 applied="$SNAP_DATA/config.applied"
 current=$(snapctl get -d \
-    server-address tenant-id provisioning-key private-key \
+    server-address allow-insecure-server tenant-id provisioning-key private-key \
     preferred-hostname preferred-identity keepalive-interval \
     https-proxy http-proxy no-proxy)
 
