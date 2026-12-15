@@ -1,4 +1,10 @@
 name: shellhub
+title: ShellHub
+contact: contact@shellhub.io
+license: Apache-2.0
+website: https://shellhub.io
+source-code: https://github.com/shellhub-io/shellhub
+issues: https://github.com/shellhub-io/shellhub/issues
 summary: Centralized SSH for the edge and cloud computing
 description: |
   ShellHub is a centralized SSH gateway that allows users to remotely access and
