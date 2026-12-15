@@ -33,6 +33,7 @@ jobs:
       with:
         snap: ${{ steps.snapcraft.outputs.snap }}
         release: edge
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     - uses: snapcore/action-publish@v1
       env:
         SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAP_STORE_LOGIN }}
