@@ -1,1 +1,16 @@
-#!/bin/sh
+#!/bin/sh -e
+
+if [ -n "$(snapctl get tenant-id)" ] && [ -n "$(snapctl get provisioning-key)" ]; then
+    echo "tenant-id and provisioning-key are mutually exclusive; set only one of them" >&2
+    exit 1
+fi
+
+applied="$SNAP_DATA/config.applied"
+current=$(snapctl get -d)
+
+if [ -f "$applied" ] && [ "$current" != "$(cat "$applied")" ]; then
+    snapctl restart "$SNAP_INSTANCE_NAME.shellhub"
+fi
+
+umask 077
+printf '%s\n' "$current" > "$applied"

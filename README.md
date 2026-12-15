@@ -35,10 +35,42 @@ After installation, interact with the ShellHub agent using the `shellhub-agent` 
 $ shellhub-agent info
 ```
 
+By default the agent connects to [ShellHub Cloud](https://cloud.shellhub.io). For a self-hosted
+server, point it at your instance:
+
+```
+$ sudo snap set shellhub server-address=https://your.server
+```
+
+### Registering the device
+
+Set exactly one of `provisioning-key` and `tenant-id`. Setting both is refused.
+
+Create a provisioning key in the console (Settings > Provisioning Keys) and set it. The server
+registers the device in the key's namespace and applies the key's acceptance mode and tags:
+
+```
+$ sudo snap set shellhub provisioning-key=<key>
+```
+
+Registering with `tenant-id` alone still works. It adds the device as pending, to be accepted from
+the device list in the console. It is deprecated; prefer a provisioning key.
+
+```
+$ sudo snap set shellhub tenant-id=<tenant-id>
+```
+
+To move a device from `tenant-id` to a provisioning key, clear one and set the other in the same
+command:
+
+```
+$ sudo snap set shellhub tenant-id= provisioning-key=<key>
+```
+
+A `snap set` that changes any key restarts the agent.
+
 > [!NOTE]
-> By default, the ShellHub is configured to use the [ShellHub Cloud](https://cloud.shellhub.io),
-> making it easy to get started without needing to set up a self-hosted instance.
-> You just need to set the `tenant-id` to connect your device to your ShellHub Cloud namespace.
+> Provisioning keys need agent v0.27.0 or later.
 
 ## Configuration
 
@@ -57,6 +89,7 @@ This will display the current configuration settings for the ShellHub agent:
 | `private-key`        | `/etc/shellhub.key`         |
 | `server-address`     | `https://cloud.shellhub.io` |
 | `tenant-id`          |                             |
+| `provisioning-key`   |                             |
 | `preferred-hostname` |                             |
 | `https-proxy`        |                             |
 | `http-proxy`         |                             |
@@ -75,7 +108,9 @@ Replace `<key>` and `<value>` with the configuration settings you wish to change
 
 * `private-key`: The path to the private key used by the ShellHub agent.
 * `server-address`: The address of the ShellHub server the agent will connect to.
-* `tenant-id`: The tenant ID (if applicable) associated with the ShellHub namespace.
+* `provisioning-key`: The provisioning key that registers the device. Excludes `tenant-id`.
+* `tenant-id`: The tenant ID of the namespace that registers the device. Deprecated; excludes
+  `provisioning-key`.
 * `https-proxy`: The proxy for an `https://` server address, as `http://` or `socks5://`, with
   `user:password@` when the proxy asks for credentials. The agent reads it as `HTTPS_PROXY`.
 * `http-proxy`: The proxy for an `http://` server address. The agent reads it as `HTTP_PROXY`.
