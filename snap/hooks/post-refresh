@@ -1,0 +1,11 @@
+#!/bin/sh -e
+
+if [ -n "$(snapctl get allow-insecure-server)" ]; then
+    exit 0
+fi
+
+case "$(snapctl get server-address)" in
+    [Hh][Tt][Tt][Pp]://*)
+        snapctl set allow-insecure-server=true
+        ;;
+esac

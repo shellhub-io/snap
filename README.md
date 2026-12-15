@@ -42,6 +42,17 @@ server, point it at your instance:
 $ sudo snap set shellhub server-address=https://your.server
 ```
 
+The agent refuses a plain `http://` server address, other than a loopback one, because anyone on the
+network path could impersonate the server and get a root shell on the device. Serve ShellHub over
+`https://`, or accept that risk explicitly:
+
+```
+$ sudo snap set shellhub server-address=http://your.server allow-insecure-server=true
+```
+
+A device that already pointed at an `http://` server when it refreshed to a version with this check
+has `allow-insecure-server=true` set for it, so it keeps connecting.
+
 ### Registering the device
 
 Set exactly one of `provisioning-key` and `tenant-id`. Setting both is refused.
@@ -88,6 +99,7 @@ This will display the current configuration settings for the ShellHub agent:
 |----------------------|-----------------------------|
 | `private-key`        | `/etc/shellhub.key`         |
 | `server-address`     | `https://cloud.shellhub.io` |
+| `allow-insecure-server` |                          |
 | `tenant-id`          |                             |
 | `provisioning-key`   |                             |
 | `preferred-hostname` |                             |
@@ -108,6 +120,7 @@ Replace `<key>` and `<value>` with the configuration settings you wish to change
 
 * `private-key`: The path to the private key used by the ShellHub agent.
 * `server-address`: The address of the ShellHub server the agent will connect to.
+* `allow-insecure-server`: `true` lets the agent connect to a plain `http://` server address.
 * `provisioning-key`: The provisioning key that registers the device. Excludes `tenant-id`.
 * `tenant-id`: The tenant ID of the namespace that registers the device. Deprecated; excludes
   `provisioning-key`.

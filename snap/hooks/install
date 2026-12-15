@@ -1,6 +1,7 @@
 #!/bin/sh
 
 snapctl set server-address=https://cloud.shellhub.io
+snapctl set allow-insecure-server=
 snapctl set tenant-id=
 snapctl set provisioning-key=
 snapctl set private-key=/etc/shellhub.key
