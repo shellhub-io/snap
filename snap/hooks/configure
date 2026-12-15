@@ -6,7 +6,10 @@ if [ -n "$(snapctl get tenant-id)" ] && [ -n "$(snapctl get provisioning-key)" ]
 fi
 
 applied="$SNAP_DATA/config.applied"
-current=$(snapctl get -d)
+current=$(snapctl get -d \
+    server-address tenant-id provisioning-key private-key \
+    preferred-hostname preferred-identity keepalive-interval \
+    https-proxy http-proxy no-proxy)
 
 if [ -f "$applied" ] && [ "$current" != "$(cat "$applied")" ]; then
     snapctl restart "$SNAP_INSTANCE_NAME.shellhub"
