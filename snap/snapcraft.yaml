@@ -64,7 +64,7 @@ parts:
       export CGO_ENABLED=0
       mkdir -p $SNAPCRAFT_PART_INSTALL/bin
       cd agent
-      go build -ldflags "-X main.AgentVersion=$(craftctl get version)" -o $SNAPCRAFT_PART_INSTALL/bin/shellhub
+      go build -ldflags "-X main.AgentVersion=$(craftctl get version) -X main.AgentPlatform=snap" -o $SNAPCRAFT_PART_INSTALL/bin/shellhub
   local-bin:
     plugin: dump
     source: snap/local/bin
